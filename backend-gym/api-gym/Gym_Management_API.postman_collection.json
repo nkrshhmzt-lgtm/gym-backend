@@ -1,0 +1,877 @@
+{
+	"info": {
+		"_postman_id": "gym-management-api",
+		"name": "Gym Management API",
+		"description": "API collection for Gym Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{auth_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Admin User\",\n    \"email\": \"admin@gym.com\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "register"]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"auth_token\", jsonData.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@gym.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "login"]
+						}
+					}
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logout"]
+						}
+					}
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dashboard"]
+						}
+					}
+				},
+				{
+					"name": "Monthly Revenue",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/monthly-revenue",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dashboard", "monthly-revenue"]
+						}
+					}
+				},
+				{
+					"name": "New Subscriptions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/new-subscriptions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dashboard", "new-subscriptions"]
+						}
+					}
+				},
+				{
+					"name": "Gym Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/gym-stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dashboard", "gym-stats"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Members",
+			"item": [
+				{
+					"name": "Get All Members",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/members?search=&status=&per_page=15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members"],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by name, email, phone, or member_id"
+								},
+								{
+									"key": "status",
+									"value": "",
+									"description": "Filter by status: active, expired, near_expiry"
+								},
+								{
+									"key": "per_page",
+									"value": "15"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Member",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Ahmed Hassan\",\n    \"email\": \"ahmed@example.com\",\n    \"phone\": \"+1234567890\",\n    \"age\": 28,\n    \"weight\": 75.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/members",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members"]
+						}
+					}
+				},
+				{
+					"name": "Get Member by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/members/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Member",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Ahmed Hassan Updated\",\n    \"age\": 29,\n    \"weight\": 76.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/members/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Member",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/members/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members", "1"]
+						}
+					}
+				},
+				{
+					"name": "Renew Membership",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"plan_type\": \"Premium\",\n    \"months\": 6,\n    \"price\": 1200\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/members/1/renew",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members", "1", "renew"]
+						}
+					}
+				},
+				{
+					"name": "Members Near Expiry",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/members/near-expiry",
+							"host": ["{{base_url}}"],
+							"path": ["api", "members", "near-expiry"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Trainers",
+			"item": [
+				{
+					"name": "Get All Trainers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/trainers?search=&per_page=15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers"],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by name, email, phone, or specialization"
+								},
+								{
+									"key": "per_page",
+									"value": "15"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Trainer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sarah Williams\",\n    \"email\": \"sarah@gym.com\",\n    \"phone\": \"+1234567890\",\n    \"specialization\": \"Yoga & Pilates\",\n    \"experience_years\": 8,\n    \"rating\": 4.9,\n    \"salary\": 5000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/trainers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers"]
+						}
+					}
+				},
+				{
+					"name": "Get Trainer by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/trainers/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Trainer",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Sarah Williams Updated\",\n    \"rating\": 5.0,\n    \"salary\": 5500\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/trainers/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Trainer",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/trainers/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Trainer Members",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/trainers/1/members",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers", "1", "members"]
+						}
+					}
+				},
+				{
+					"name": "Assign Member to Trainer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"member_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/trainers/1/assign-member",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers", "1", "assign-member"]
+						}
+					}
+				},
+				{
+					"name": "Remove Member from Trainer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"member_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/trainers/1/remove-member",
+							"host": ["{{base_url}}"],
+							"path": ["api", "trainers", "1", "remove-member"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Check-ins",
+			"item": [
+				{
+					"name": "Get All Check-ins",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/check-ins?search=&date=&per_page=15",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins"],
+							"query": [
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search by member name or member_id"
+								},
+								{
+									"key": "date",
+									"value": "",
+									"description": "Filter by date (YYYY-MM-DD)"
+								},
+								{
+									"key": "per_page",
+									"value": "15"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Check-in (by Member ID)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"member_id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/check-ins",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins"]
+						}
+					}
+				},
+				{
+					"name": "Create Check-in (by QR Code or Member ID)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"member_id_input\": \"M001\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/check-ins",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins"]
+						}
+					}
+				},
+				{
+					"name": "Get Today Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/check-ins/today-stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins", "today-stats"]
+						}
+					}
+				},
+				{
+					"name": "Get Recent Check-ins",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/check-ins/recent",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins", "recent"]
+						}
+					}
+				},
+				{
+					"name": "Get Check-in by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/check-ins/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Check-in",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/check-ins/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "check-ins", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Revenue Growth",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/revenue-growth",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "revenue-growth"]
+						}
+					}
+				},
+				{
+					"name": "Member Growth",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/member-growth",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "member-growth"]
+						}
+					}
+				},
+				{
+					"name": "Retention Rate",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/retention-rate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "retention-rate"]
+						}
+					}
+				},
+				{
+					"name": "Average Attendance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/average-attendance",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "average-attendance"]
+						}
+					}
+				},
+				{
+					"name": "Revenue Trend",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/revenue-trend",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "revenue-trend"]
+						}
+					}
+				},
+				{
+					"name": "Membership Activity",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/membership-activity",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "membership-activity"]
+						}
+					}
+				},
+				{
+					"name": "Membership Distribution",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/membership-distribution",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "membership-distribution"]
+						}
+					}
+				},
+				{
+					"name": "Quick Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/quick-stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "quick-stats"]
+						}
+					}
+				},
+				{
+					"name": "Export All Reports",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/reports/export-all",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reports", "export-all"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
